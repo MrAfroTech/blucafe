@@ -10,6 +10,10 @@ import { formatCents } from '../lib/money';
 import { restaurant } from '../data/restaurant';
 import { orderingStatus } from '../utils/hours';
 import { demoCreateOrder, demoMenu } from '../lib/demoOrdering';
+import { menuSections } from '../data/menu';
+
+// Section lines as printed on the menu (e.g. Wings' description and wing flavors).
+const SECTION_INFO = Object.fromEntries(menuSections.map((sec) => [sec.title, sec]));
 
 const KEY_STORAGE = 'blu-cafe-checkout-key';
 // The customer's details and update choices, remembered on this device only
@@ -206,6 +210,10 @@ export default function OrderPage({ demo = false }) {
                 {groupByCategory(menu.items).map((group) => (
                   <section key={group.name} className="order-menu-group" aria-label={group.name}>
                     <h2 className="order-menu-group-title">{group.name}</h2>
+                    {SECTION_INFO[group.name]?.subtitle && <p className="order-menu-group-sub">{SECTION_INFO[group.name].subtitle}</p>}
+                    {SECTION_INFO[group.name]?.flavors && (
+                      <p className="menu-flavors"><strong>Wing flavors</strong>{SECTION_INFO[group.name].flavors.join(' · ')}</p>
+                    )}
                     <ul className="order-menu">
                       {group.items.map((item) => (
                         <MenuItemCard

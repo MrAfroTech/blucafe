@@ -3,9 +3,9 @@ import { menuSections } from './menu.js';
 const sizeSlug = (size) => size.replace(/\s+/g, '').toLowerCase();
 
 /**
- * The orderable rows for online ordering, built from src/data/menu.js: one row
- * per size ("Wings 6 pc"); add-ons become their own rows, named so staff and
- * customers can tell what they attach to ("Add Salmon (Salads add-on)").
+ * The orderable rows for online ordering, built from src/data/menu.js with the
+ * names, descriptions and prices as printed on the client's menu. Add-ons are
+ * their own rows, named as printed ("Add Salmon").
  * Used by scripts/menu-seed.mjs (public.menu_items) and the ordering demo.
  */
 export function orderRows() {
@@ -15,8 +15,7 @@ export function orderRows() {
       const sized = section.sizes?.length > 1;
       item.prices.forEach((cents, i) => {
         const size = sized ? section.sizes[i] : null;
-        let name = size ? `${item.name} ${size}` : item.name;
-        if (item.addOn) name = `${name} (${section.title} add-on)`;
+        const name = size ? `${item.name} ${size}` : item.name;
         const notes = [item.availability, section.availability, item.description || (sized ? section.subtitle : null)].filter(Boolean);
         rows.push({
           slug: size ? `${item.slug}-${sizeSlug(size)}` : item.slug,
