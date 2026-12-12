@@ -44,7 +44,10 @@ async function load(entry) {
     outfile: out,
     logLevel: 'error',
     // Same build-time flag the browser bundle gets from Vite.
-    define: { 'import.meta.env.VITE_ONLINE_ORDERING': JSON.stringify(process.env.VITE_ONLINE_ORDERING || 'false') },
+    define: {
+      'import.meta.env.VITE_ONLINE_ORDERING': JSON.stringify(process.env.VITE_ONLINE_ORDERING || 'false'),
+      'import.meta.env.VITE_ORDER_DEMO': JSON.stringify(process.env.VITE_ORDER_DEMO || 'false'),
+    },
   });
   try {
     return await import(out);

@@ -88,7 +88,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .site-nav{position:sticky;top:0;z-index:60;background:var(--blu-navy);color:var(--blu-white);box-shadow:0 2px 12px rgba(10,21,51,.25);}
 .site-nav-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .site-nav-brand{text-decoration:none;color:inherit;display:flex;align-items:center;min-height:44px;}
-.brand-logo{height:44px;width:auto;}
+.brand-logo{height:48px;width:auto;background:#fff;border-radius:6px;padding:3px 6px;}
 .brand-wordmark{font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:.01em;color:var(--blu-white);}
 .brand-wordmark span{color:#8FB0FF;}
 .site-nav-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);}
@@ -226,6 +226,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* ---------- ONLINE ORDERING (order, status, staff) ---------- */
 .notice{background:var(--paper-warm);border-left:4px solid;border-image:var(--blu-gold) 1;padding:12px 16px;margin:0 0 20px;}
 .notice-demo{border-image:none;border-left-color:var(--danger);}
+.demo-staff{margin-top:24px;}
+.demo-staff .btn-row{margin-top:12px;}
 .notice-error{border-image:none;border-left-color:var(--danger);background:#FBEDEC;}
 .notice p+p,.notice .btn{margin-top:10px;}
 .order-loading{font-weight:600;}

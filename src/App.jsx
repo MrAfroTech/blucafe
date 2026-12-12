@@ -23,6 +23,13 @@ function resolvePage() {
   if (path === '/order') {
     return { page: 'order' };
   }
+  if (path === '/order/demo') {
+    return { page: 'order', demo: true };
+  }
+  const demoStatus = /^\/order\/demo\/status\/([^/]+)$/.exec(path);
+  if (demoStatus) {
+    return { page: 'order-status', statusRef: decodeURIComponent(demoStatus[1]), demo: true };
+  }
   const status = /^\/order\/status\/([^/]+)$/.exec(path);
   if (status) {
     return { page: 'order-status', statusRef: decodeURIComponent(status[1]) };
@@ -43,7 +50,7 @@ function resolvePage() {
 const PRIVATE_PAGES = ['order-status', 'staff'];
 
 export default function App() {
-  const { page, statusRef } = resolvePage();
+  const { page, statusRef, demo = false } = resolvePage();
 
   useEffect(() => {
     if (!PRIVATE_PAGES.includes(page)) return;
@@ -56,8 +63,8 @@ export default function App() {
   let content = <Homepage />;
   if (page === 'menu') content = <MenuPage />;
   else if (page === 'events') content = <EventsPage />;
-  else if (page === 'order') content = <OrderPage />;
-  else if (page === 'order-status') content = <OrderStatusPage statusRef={statusRef} />;
+  else if (page === 'order') content = <OrderPage demo={demo} />;
+  else if (page === 'order-status') content = <OrderStatusPage statusRef={statusRef} demo={demo} />;
   else if (page === 'staff') content = <StaffPage />;
   else if (page === 'privacy') content = <PrivacyPolicyPage />;
   else if (page === 'terms') content = <TermsOfServicePage />;

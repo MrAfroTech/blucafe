@@ -4,11 +4,16 @@ import PaymentStatus from '../components/order/PaymentStatus';
 import PaymentInstructions from '../components/order/PaymentInstructions';
 import { apiRequest } from '../lib/api';
 import { restaurant } from '../data/restaurant';
+import { demoOrder, demoStaffAction } from '../lib/demoOrdering';
 
 const REFRESH_MS = 30_000;
 
-/** /order/status/<ref> — read-only view of one order for the customer. */
-export default function OrderStatusPage({ statusRef }) {
+/**
+ * /order/status/<ref> — read-only view of one order for the customer.
+ * `demo` (/order/demo/status/<id>): a demo order kept in this browser, plus
+ * buttons that stand in for what staff do from /staff.
+ */
+export default function OrderStatusPage({ statusRef, demo = false }) {
   const [state, setState] = useState({ status: 'loading', order: null, error: '' });
   const [checking, setChecking] = useState(false);
 
@@ -19,14 +24,14 @@ export default function OrderStatusPage({ statusRef }) {
   const load = useCallback(async () => {
     setChecking(true);
     try {
-      const data = await apiRequest('/api/order-status', { method: 'POST', body: { ref: statusRef } });
+      const data = demo ? { order: demoOrder(statusRef) } : await apiRequest('/api/order-status', { method: 'POST', body: { ref: statusRef } });
       setState({ status: 'ready', order: data.order, error: '' });
     } catch (err) {
       setState((s) => ({ status: s.order ? 'ready' : 'error', order: s.order, error: err.message }));
     } finally {
       setChecking(false);
     }
-  }, [statusRef]);
+  }, [statusRef, demo]);
 
   useEffect(() => {
     load();
@@ -108,6 +113,29 @@ export default function OrderStatusPage({ statusRef }) {
             <OrderLines order={order} />
             {order.pricingNote && <p className="order-status-note">{order.pricingNote}</p>}
             {state.error && <p className="field-error" role="alert">{state.error}</p>}
+            {demo && (
+              <div className="notice notice-demo demo-staff">
+                <p><strong>Demo — what the restaurant does next.</strong> In the live system staff do these from the staff screen, and the customer gets a text or email at each step.</p>
+                <div className="btn-row">
+                  {order.orderStatus === 'open' && order.paymentStatus !== 'paid' && (
+                    <button type="button" className="btn btn-primary" onClick={() => setState({ status: 'ready', order: demoStaffAction(statusRef, 'confirm_payment'), error: '' })}>
+                      Staff: confirm payment received
+                    </button>
+                  )}
+                  {order.orderStatus === 'open' && order.paymentStatus === 'paid' && !order.readyAt && (
+                    <button type="button" className="btn btn-primary" onClick={() => setState({ status: 'ready', order: demoStaffAction(statusRef, 'mark_ready'), error: '' })}>
+                      Staff: mark ready for pickup
+                    </button>
+                  )}
+                  {order.orderStatus === 'open' && order.readyAt && (
+                    <button type="button" className="btn btn-primary" onClick={() => setState({ status: 'ready', order: demoStaffAction(statusRef, 'complete'), error: '' })}>
+                      Staff: picked up — complete order
+                    </button>
+                  )}
+                  <a className="btn btn-outline" href="/order/demo">Start another demo order</a>
+                </div>
+              </div>
+            )}
             <div className="btn-row">
               <button type="button" className="btn btn-outline" onClick={load} disabled={checking}>
                 {checking ? 'Checking…' : 'Check status'}

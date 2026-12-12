@@ -9,6 +9,7 @@ import { CART_LIMITS, useCart } from '../lib/useCart';
 import { formatCents } from '../lib/money';
 import { restaurant } from '../data/restaurant';
 import { orderingStatus } from '../utils/hours';
+import { demoCreateOrder, demoMenu } from '../lib/demoOrdering';
 
 const KEY_STORAGE = 'blu-cafe-checkout-key';
 // The customer's details and update choices, remembered on this device only
@@ -64,7 +65,8 @@ function requestKeyFor(payload) {
   return key;
 }
 
-export default function OrderPage() {
+/** /order (live) or /order/demo (`demo`: answered in the browser, see lib/demoOrdering). */
+export default function OrderPage({ demo = false }) {
   const [menu, setMenu] = useState({ status: 'loading', items: [], enabled: false, methods: [], smsAvailable: false, error: '' });
   const [paymentMethod, setPaymentMethod] = useState('');
   const [step, setStep] = useState('menu');
@@ -76,12 +78,15 @@ export default function OrderPage() {
   const headingRef = useRef(null);
   // Open/closed is worked out in the browser and re-checked every minute;
   // the server refuses orders outside the hours too.
-  const [hours, setHours] = useState(() => orderingStatus());
+  // The demo is open at any hour.
+  const [liveHours, setHours] = useState(() => orderingStatus());
   useEffect(() => {
+    if (demo) return undefined;
     const id = window.setInterval(() => setHours(orderingStatus()), 60_000);
     return () => window.clearInterval(id);
-  }, []);
-  const cart = useCart('blu-cafe-cart', menu.items, CART_LIMITS.online);
+  }, [demo]);
+  const hours = demo ? { isOpen: true, message: '' } : liveHours;
+  const cart = useCart(demo ? 'blu-cafe-demo-cart' : 'blu-cafe-cart', menu.items, CART_LIMITS.online);
   const limitNote = `Online orders are limited to ${CART_LIMITS.online.maxQty} of an item, ${CART_LIMITS.online.maxItems} items and ${formatCents(CART_LIMITS.online.maxTotalCents)} before tax. For a bigger order, please call ${restaurant.phone}.`;
 
   useEffect(() => {
@@ -91,13 +96,13 @@ export default function OrderPage() {
   const loadMenu = useCallback(async () => {
     setMenu((m) => ({ ...m, status: 'loading', error: '' }));
     try {
-      const data = await apiRequest('/api/menu');
+      const data = demo ? demoMenu() : await apiRequest('/api/menu');
       setMenu({ status: 'ready', items: data.items, enabled: data.onlineOrderingEnabled, methods: data.paymentMethods || [], taxRateBp: data.salesTaxRateBp || 0, taxLabel: data.salesTaxLabel || '', smsAvailable: data.smsUpdatesAvailable === true, error: '' });
       setPaymentMethod((cur) => cur || (data.paymentMethods?.length === 1 ? data.paymentMethods[0].id : ''));
     } catch (err) {
       setMenu((m) => ({ ...m, status: 'error', error: err.message }));
     }
-  }, []);
+  }, [demo]);
 
   useEffect(() => {
     loadMenu();
@@ -126,10 +131,12 @@ export default function OrderPage() {
     };
     setSubmitting(true);
     try {
-      const data = await apiRequest('/api/orders', {
-        method: 'POST',
-        body: { ...payload, idempotencyKey: requestKeyFor(payload) },
-      });
+      const data = demo
+        ? demoCreateOrder(payload)
+        : await apiRequest('/api/orders', {
+          method: 'POST',
+          body: { ...payload, idempotencyKey: requestKeyFor(payload) },
+        });
       cart.clear();
       rememberCustomerLocally(customer, rememberMe);
       try {
@@ -158,6 +165,12 @@ export default function OrderPage() {
           {step === 'menu' ? 'Order Online' : 'Checkout'}
         </h1>
 
+        {demo && (
+          <p className="notice notice-demo">
+            <strong>Demo:</strong> try the full ordering flow. Nothing is sent to the restaurant and no payment is
+            taken.
+          </p>
+        )}
         {hasDemo && (
           <p className="notice notice-demo">
             <strong>Preview:</strong> these are demonstration items and prices, not the Blu Cafe menu. They need

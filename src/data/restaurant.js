@@ -70,8 +70,9 @@ export const payments = {
 };
 
 /** How guests order: the site's own online ordering (pickup). */
+// VITE_ORDER_DEMO=true points "Order Online" at the in-browser demo (/order/demo).
 export const ordering = {
-  url: '/order',
+  url: import.meta.env.VITE_ORDER_DEMO === 'true' ? '/order/demo' : '/order',
   label: 'Order Online',
   external: false,
 };

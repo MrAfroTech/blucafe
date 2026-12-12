@@ -3,8 +3,9 @@ import BrandMark from './BrandMark';
 import { orderLinkProps, ordering, reserveLinkProps, restaurant } from '../data/restaurant';
 
 // "Order Online" only shows once VITE_ONLINE_ORDERING=true is set for the
-// build, so ordering isn't linked from the live site until the menu is verified.
-export const ONLINE_ORDERING_LINK = import.meta.env.VITE_ONLINE_ORDERING === 'true';
+// build (or VITE_ORDER_DEMO=true, which links the demo instead), so ordering
+// isn't linked from the live site until the menu is verified.
+export const ONLINE_ORDERING_LINK = import.meta.env.VITE_ONLINE_ORDERING === 'true' || import.meta.env.VITE_ORDER_DEMO === 'true';
 
 const LINKS = [
   { href: '/menu', label: 'Menu', page: 'menu' },
