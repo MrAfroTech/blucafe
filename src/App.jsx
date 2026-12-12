@@ -4,6 +4,7 @@ import SiteFooter from './components/SiteFooter';
 import StickyOrderBar from './components/StickyOrderBar';
 import Homepage from './pages/Homepage';
 import EventsPage from './pages/EventsPage';
+import ReservePage from './pages/ReservePage';
 import OrderPage from './pages/OrderPage';
 import OrderStatusPage from './pages/OrderStatusPage';
 import StaffPage from './pages/StaffPage';
@@ -19,6 +20,9 @@ function resolvePage() {
   }
   if (path === '/events') {
     return { page: 'events' };
+  }
+  if (path === '/reserve') {
+    return { page: 'reserve' };
   }
   if (path === '/order') {
     return { page: 'order' };
@@ -63,6 +67,7 @@ export default function App() {
   let content = <Homepage />;
   if (page === 'menu') content = <OrderPage demo={ORDER_DEMO} />; // the menu is the ordering page
   else if (page === 'events') content = <EventsPage />;
+  else if (page === 'reserve') content = <ReservePage />;
   else if (page === 'order') content = <OrderPage demo={demo} />;
   else if (page === 'order-status') content = <OrderStatusPage statusRef={statusRef} demo={demo} />;
   else if (page === 'staff') content = <StaffPage />;

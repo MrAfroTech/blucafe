@@ -82,7 +82,7 @@ export function restaurantJsonLd({ withMenu = false } = {}) {
     ...(restaurant.geo ? { geo: { '@type': 'GeoCoordinates', latitude: restaurant.geo.lat, longitude: restaurant.geo.lng } } : {}),
     openingHoursSpecification: openingHours(),
     hasMenu: withMenu ? menuJsonLd() : abs('/menu'),
-    acceptsReservations: restaurant.reservationsUrl,
+    acceptsReservations: abs('/reserve'),
     paymentAccepted: 'Cash App, Zelle',
     potentialAction: {
       '@type': 'OrderAction',
@@ -109,7 +109,7 @@ export function eventsJsonLd() {
     organizer: { '@type': 'Organization', name: restaurant.fullName, url: abs('/') },
     offers: {
       '@type': 'Offer',
-      url: e.ctaUrl || restaurant.reservationsUrl,
+      url: e.ctaUrl || abs('/reserve'),
       ...(e.priceText && /free/i.test(e.priceText) ? { price: '0', priceCurrency: 'USD' } : {}),
       availability: 'https://schema.org/InStock',
     },

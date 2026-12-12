@@ -454,3 +454,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .menu-image{display:block;max-width:900px;margin:0 auto 28px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;}
 .menu-image img{width:100%;height:auto;}
 .order-menu-group-sub{margin:-6px 0 10px;color:var(--ink-soft);}
+/* ---------- RESERVE ---------- */
+.reserve{max-width:760px;}
+.reserve-card{gap:18px;}
+.reserve-title{font-family:var(--font-display);font-weight:650;color:var(--blu-navy);font-size:clamp(24px,3vw,30px);line-height:1.2;}
+.reserve-title:focus{outline:none;}
+.reserve-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px;}
+.reserve-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:17px;}
+@media (max-width:640px){.reserve-grid{grid-template-columns:1fr;}}

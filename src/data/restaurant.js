@@ -82,5 +82,5 @@ export const orderLinkProps = ordering.external
   ? { href: ordering.url, target: '_blank', rel: 'noopener' }
   : { href: ordering.url };
 
-/** Props for the reservations link (external Shift4 page, new tab). */
-export const reserveLinkProps = { href: restaurant.reservationsUrl, target: '_blank', rel: 'noopener' };
+/** Props for the reservations link: Blu Cafe's own /reserve page (books into Shift4). */
+export const reserveLinkProps = { href: '/reserve' };

@@ -11,7 +11,7 @@ const LINKS = [
   { href: '/menu', label: 'Menu', page: 'menu' },
   ...(ONLINE_ORDERING_LINK ? [{ ...orderLinkProps, label: ordering.label, page: 'order' }] : []),
   { href: '/events', label: 'Events', page: 'events' },
-  { ...reserveLinkProps, label: 'Reserve' },
+  { ...reserveLinkProps, label: 'Reserve', page: 'reserve' },
   { href: restaurant.phoneHref, label: 'Call', cta: true },
 ];
 

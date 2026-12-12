@@ -22,7 +22,7 @@ export function eventTimeRange(e) {
 /** The event's button: its own link, else Reserve a Table. */
 export function eventCta(e) {
   if (e.ctaUrl) return { href: e.ctaUrl, label: e.ctaLabel || 'Get tickets' };
-  return { href: restaurant.reservationsUrl, label: e.ctaLabel || 'Reserve a Table' };
+  return { href: '/reserve', label: e.ctaLabel || 'Reserve a Table' };
 }
 
 /**
