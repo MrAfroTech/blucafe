@@ -1,0 +1,30 @@
+{
+  "name": "blu-cafe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blu Cafe website",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "vercel-build": "vite build && node scripts/prerender.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-pinpoint-sms-voice-v2": "^3.1161.0",
+    "@aws-sdk/client-sesv2": "^3.1161.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@supabase/supabase-js": "^2.118.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.12",
+    "vite": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}
