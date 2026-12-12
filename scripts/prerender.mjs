@@ -9,7 +9,7 @@
  * Output (see vercel.json rewrites):
  *   dist/index.html            home (pre-rendered)
  *   dist/app.html              empty app shell for every other route
- *   dist/menu.html, events.html, privacy-policy.html, terms-of-service.html
+ *   dist/events.html, privacy-policy.html, terms-of-service.html
  *   dist/sitemap.xml, dist/robots.txt
  *
  *   node scripts/prerender.mjs   (runs as part of `npm run build`)
@@ -23,7 +23,6 @@ const dist = `${root}dist`;
 
 const PAGES = [
   { key: 'home', file: 'index.html', component: 'src/pages/Homepage.jsx' },
-  { key: 'menu', file: 'menu.html', component: 'src/pages/MenuPage.jsx' },
   { key: 'events', file: 'events.html', component: 'src/pages/EventsPage.jsx' },
   { key: 'privacy', file: 'privacy-policy.html', component: 'src/pages/PrivacyPolicyPage.jsx' },
   { key: 'terms', file: 'terms-of-service.html', component: 'src/pages/TermsOfServicePage.jsx' },

@@ -90,7 +90,7 @@ export default function OrderPage({ demo = false }) {
   const limitNote = `Online orders are limited to ${CART_LIMITS.online.maxQty} of an item, ${CART_LIMITS.online.maxItems} items and ${formatCents(CART_LIMITS.online.maxTotalCents)} before tax. For a bigger order, please call ${restaurant.phone}.`;
 
   useEffect(() => {
-    document.title = 'Order Online | Blu Cafe';
+    document.title = 'Menu & Online Ordering | Blu Cafe';
   }, []);
 
   const loadMenu = useCallback(async () => {
@@ -162,7 +162,7 @@ export default function OrderPage({ demo = false }) {
       <div className="container">
         <p className="eyebrow">Pickup only · {restaurant.address.street}, {restaurant.address.city}</p>
         <h1 id="order-title" className="section-title" tabIndex={-1} ref={headingRef}>
-          {step === 'menu' ? 'Order Online' : 'Checkout'}
+          {step === 'menu' ? 'Menu' : 'Checkout'}
         </h1>
 
         {demo && (

@@ -3,11 +3,11 @@ import SiteNav from './components/SiteNav';
 import SiteFooter from './components/SiteFooter';
 import StickyOrderBar from './components/StickyOrderBar';
 import Homepage from './pages/Homepage';
-import MenuPage from './pages/MenuPage';
 import EventsPage from './pages/EventsPage';
 import OrderPage from './pages/OrderPage';
 import OrderStatusPage from './pages/OrderStatusPage';
 import StaffPage from './pages/StaffPage';
+import { ORDER_DEMO } from './lib/demoOrdering';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 
@@ -61,7 +61,7 @@ export default function App() {
   }, [page]);
 
   let content = <Homepage />;
-  if (page === 'menu') content = <MenuPage />;
+  if (page === 'menu') content = <OrderPage demo={ORDER_DEMO} />; // the menu is the ordering page
   else if (page === 'events') content = <EventsPage />;
   else if (page === 'order') content = <OrderPage demo={demo} />;
   else if (page === 'order-status') content = <OrderStatusPage statusRef={statusRef} demo={demo} />;

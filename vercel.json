@@ -5,10 +5,6 @@
   "framework": null,
   "rewrites": [
     {
-      "source": "/menu",
-      "destination": "/menu.html"
-    },
-    {
       "source": "/events",
       "destination": "/events.html"
     },

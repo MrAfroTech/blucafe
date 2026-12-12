@@ -132,7 +132,7 @@ export default function OrderStatusPage({ statusRef, demo = false }) {
                       Staff: picked up — complete order
                     </button>
                   )}
-                  <a className="btn btn-outline" href="/order/demo">Start another demo order</a>
+                  <a className="btn btn-outline" href="/menu">Start another demo order</a>
                 </div>
               </div>
             )}
